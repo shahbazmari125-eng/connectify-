@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Connectify - Secure</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Age Verification Modal -->
+    <div class="age-modal" id="ageModal">
+        <div class="age-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg>
+            <h3>Age Verification</h3>
+            <p>You must be 18+ to use this platform</p>
+            <label class="age-checkbox">
+                <input type="checkbox" id="ageCheck">
+                <span>I confirm that I am 18 years or older</span>
+            </label>
+            <button class="age-btn" id="ageBtn" disabled>Continue</button>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="hero">
+            <h2>Welcome to <span class="gradient-text">Connectify</span></h2>
+            <p>Secure & Trusted Video Chat Platform</p>
+        </div>
+        <div class="login-box">
+            <h3>Sign In to Continue</h3>
+            <button class="google-btn" id="googleLoginBtn">
+                <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.08c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Continue with Google
+            </button>
+            <p class="login-note">We use Google for secure authentication. Your data is 100% safe.</p>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen">
+        <div class="header">
+            <div class="header-left">
+                <img id="appIcon" src="assets/ui/meet_icon.png" alt="Connectify">
+                <h1 id="appName">Connectify</h1>
+            </div>
+            <div class="header-right" id="headerRight">
+                <button class="premium-nav-btn" id="premiumNavBtn">Go Premium</button>
+                <button class="login-nav-btn" id="loginNavBtn">Login</button>
+                <div class="user-info" id="userInfo" style="display:none;">
+                    <span class="premium-badge" id="premiumBadge" style="display:none;">PREMIUM</span>
+                    <img id="userAvatar" src="" alt="User">
+                    <button id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h2>Meet New People <span class="gradient-text">Instantly</span></h2>
+            <p>Connect with random people worldwide via video call</p>
+        </div>
+
+        <!-- Ad Slot Home -->
+        <div class="ad-slot" id="homeAd">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_PUBLISHER_ID" data-ad-slot="YOUR_AD_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <div class="gender-selection">
+            <h3>Choose Who You Want to Meet</h3>
+            <div class="gender-cards">
+                <div class="gender-card" data-gender="boy">
+                    <div class="gender-icon boy-icon">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-width="2"/></svg>
+                    </div>
+                    <span>Boy</span>
+                </div>
+                <div class="gender-card" data-gender="girl">
+                    <div class="gender-icon girl-icon">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-width="2"/></svg>
+                    </div>
+                    <span>Girl</span>
+                </div>
+                <div class="gender-card" data-gender="both">
+                    <div class="gender-icon both-icon">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-width="2"/></svg>
+                    </div>
+                    <span>Both</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="start-btn" id="startBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none"><polygon points="5 3 19 12 5 21 5 3" stroke-width="2"/></svg>
+            START VIDEO CALL
+        </button>
+
+        <button class="about-btn" id="aboutBtn">About Connectify</button>
+
+        <div class="updates-section">
+            <div class="updates-header">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke-width="2"/></svg>
+                <h3>Latest Updates</h3>
+            </div>
+            <div class="update-item">
+                <span class="update-badge new">NEW</span>
+                <p>End-to-End Encryption enabled</p>
+            </div>
+            <div class="update-item">
+                <span class="update-badge fix">SECURE</span>
+                <p>Google Authentication added</p>
+            </div>
+            <div class="update-item">
+                <span class="update-badge update">PROTECT</span>
+                <p>Report & Block system active</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Modal -->
+    <div class="premium-modal" id="premiumModal">
+        <div class="premium-box">
+            <button class="close-premium" id="closePremium">×</button>
+            <h3>Upgrade to Premium</h3>
+            <p class="premium-subtitle">Unlock exclusive features</p>
+            <div class="premium-features">
+                <div class="premium-feature">No Advertisements</div>
+                <div class="premium-feature">HD Video Quality</div>
+                <div class="premium-feature">Priority Matching</div>
+                <div class="premium-feature">Country Filter Access</div>
+                <div class="premium-feature">Exclusive Premium Badge</div>
+            </div>
+            <div class="premium-price">
+                <span class="price">$4.99</span>
+                <span class="price-period">/month</span>
+            </div>
+            <button class="premium-pay-btn" id="premiumPayBtn">Upgrade Now</button>
+            <p class="premium-note">Cancel anytime. Secure payment by Stripe.</p>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="screen about-page">
+        <div class="about-header">
+            <button class="back-btn" id="backBtn">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2"/></svg>
+                Back
+            </button>
+            <h2>About Connectify</h2>
+            <span class="version-badge">Version 1.0</span>
+        </div>
+
+        <div class="about-content">
+            <div class="about-section">
+                <h3>About Connectify</h3>
+                <p>Connectify is a free and secure random video chat platform designed to connect people from around the world instantly. Our mission is to create a safe and enjoyable space for meaningful conversations and new friendships.</p>
+                <p>Connectify is completely free to use with no hidden charges. We believe in open communication without barriers. The platform uses advanced encryption technology to ensure your privacy and security during every call.</p>
+                <p>Our smart matching system connects you with like-minded people based on your preferences. Whether you want to practice a new language, learn about different cultures, or just have a friendly chat, Connectify makes it possible with just one click.</p>
+                <p>We are committed to maintaining a respectful community. Our 24/7 moderation system and user reporting features ensure a positive experience for everyone. Join thousands of users who are already connecting daily on Connectify.</p>
+            </div>
+
+            <div class="about-section">
+                <h3>Website Rules</h3>
+                <ul class="rules-list">
+                    <li>Users must be 18 years or older to use this platform</li>
+                    <li>No inappropriate or adult content is allowed</li>
+                    <li>Respect other users and maintain a friendly environment</li>
+                    <li>No spamming or fake profiles permitted</li>
+                    <li>Harassment and bullying will result in immediate ban</li>
+                    <li>Do not share personal information with strangers</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <h3>Current Features</h3>
+                <ul class="features-list">
+                    <li>Random video matching with gender preference</li>
+                    <li>Real-time chat with bad word filtering</li>
+                    <li>Beauty filter for enhanced video quality</li>
+                    <li>Custom camera and microphone controls</li>
+                    <li>Secure Google authentication system</li>
+                    <li>Report and block user functionality</li>
+                    <li>Rate limiting to prevent spam and abuse</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <h3>Upcoming Features</h3>
+                <ul class="future-list">
+                    <li>AI-based content moderation system</li>
+                    <li>Country and language filters for matching</li>
+                    <li>Virtual gifts and rewards system</li>
+                    <li>Group video chat rooms up to 6 people</li>
+                    <li>Screen sharing capability</li>
+                    <li>Dark and light theme options</li>
+                    <li>Mobile application for Android and iOS</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ad Slot About -->
+        <div class="ad-slot about-ad" id="aboutAd">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_PUBLISHER_ID" data-ad-slot="YOUR_AD_SLOT_ID_3" data-ad-format="auto"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <div class="partners-footer">
+            <h4>Our Trusted Partners</h4>
+            <div class="partners-grid">
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/8B5CF6/FFFFFF?text=Google" alt="Google">
+                    <span>Google</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/EC4899/FFFFFF?text=Apple" alt="Apple">
+                    <span>Apple</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/3B82F6/FFFFFF?text=Microsoft" alt="Microsoft">
+                    <span>Microsoft</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/10B981/FFFFFF?text=Samsung" alt="Samsung">
+                    <span>Samsung</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/F59E0B/FFFFFF?text=Amazon" alt="Amazon">
+                    <span>Amazon</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/EF4444/FFFFFF?text=Meta" alt="Meta">
+                    <span>Meta</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/06B6D4/FFFFFF?text=Tesla" alt="Tesla">
+                    <span>Tesla</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/84CC16/FFFFFF?text=NVIDIA" alt="NVIDIA">
+                    <span>NVIDIA</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/F97316/FFFFFF?text=Intel" alt="Intel">
+                    <span>Intel</span>
+                </div>
+                <div class="partner-item">
+                    <img src="https://via.placeholder.com/80x40/6366F1/FFFFFF?text=Adobe" alt="Adobe">
+                    <span>Adobe</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Call Screen -->
+    <div id="videoScreen" class="screen">
+        <div class="video-container">
+            <canvas id="beautyCanvas"></canvas>
+            <video id="remoteVideo" autoplay playsinline></video>
+            <video id="localVideo" autoplay playsinline muted></video>
+            
+            <div class="partner-info">
+                <span class="country-flag">🌍</span>
+                <span id="partnerGender">Connecting...</span>
+            </div>
+
+            <button class="report-btn" id="reportBtn">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2"/></svg>
+                Report
+            </button>
+
+            <div class="call-controls">
+                <button class="control-btn mic-btn" id="micBtn" title="Mute/Unmute">
+                    <svg id="micIcon" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke-width="2"/></svg>
+                </button>
+                <button class="control-btn next-btn" id="nextBtn">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke-width="2"/></svg>
+                </button>
+                <button class="control-btn camera-btn" id="cameraBtn" title="Camera On/Off">
+                    <svg id="cameraIcon" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke-width="2"/></svg>
+                </button>
+                <button class="control-btn beauty-btn active" id="beautyBtn" title="Beauty Filter">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg>
+                </button>
+                <button class="control-btn end-btn" id="endBtn">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.83l2.11-2.11a1 1 0 0 1 1.42 0l3.45 3.45a1 1 0 0 1 0 1.41L19.56 19a2 2 0 0 1-2.33.42 18.1 18.1 0 0 1-7.77-3.11 18.1 18.1 0 0 1-3.11-7.77 2 2 0 0 1 .42-2.33L8.4 4.59a1 1 0 0 1 1.41 0l3.45 3.45a1 1 0 0 1 0 1.42L11.08 11.5a16 16 0 0 0 2.83 3.41z" stroke-width="2"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ad Slot Video -->
+        <div class="ad-slot video-ad" id="videoAd">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_PUBLISHER_ID" data-ad-slot="YOUR_AD_SLOT_ID_2" data-ad-format="auto"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200">
+                <button id="sendBtn">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke-width="2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Searching Overlay -->
+    <div class="searching-overlay" id="searchingOverlay">
+        <div class="searching-animation">
+            <div class="pulse-circle"></div>
+            <div class="pulse-circle"></div>
+            <div class="pulse-circle"></div>
+        </div>
+        <h3>Finding Your Partner...</h3>
+        <p>Please wait while we connect you securely</p>
+        <button class="cancel-btn" id="cancelBtn">Cancel</button>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="report-modal" id="reportModal">
+        <div class="report-box">
+            <h3>Report User</h3>
+            <p>Why are you reporting this user?</p>
+            <div class="report-options">
+                <button class="report-option" data-reason="inappropriate">Inappropriate Content</button>
+                <button class="report-option" data-reason="spam">Spam</button>
+                <button class="report-option" data-reason="harassment">Harassment</button>
+            </div>
+            <div class="report-actions">
+                <button class="cancel-report" id="cancelReport">Cancel</button>
+                <button class="block-user" id="blockUser">Block User</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
